@@ -24,6 +24,30 @@
           "value": "若逆命题成立，则每个布尔 Bruhat 区间的上端点都有一个约化表达式，使得其中恰有一种位置选择的乘积等于下端点。"
         }
       },
+      "review": {
+        "boundary_cases": "A singleton interval is represented with dimension zero. Empty words and empty selections are supported. Retained words may be nonreduced.",
+        "correspondence": {
+          "conclusion": "The interval is Boolean exactly when some reduced word for the upper endpoint has a unique positional subword product equal to the lower endpoint.",
+          "correspondence": "The Cartan witness encodes Weyl scope, the subword relation encodes Bruhat order, the bijection preserves and reflects order, and masks encode positional choices.",
+          "definitions": "Section 1.1 describes hypercubes as Boolean posets. Definitions 2.2 and 2.3 give positional products and the magic-word condition.",
+          "hypotheses": "The Weyl group comes from the Kac–Moody framework of §2.1, and the endpoints satisfy the strong Bruhat comparison from Definition 2.3.",
+          "reviewer": "site-review-W8y-mfIROTfrsPDlzTDqJgNrXIfkfnRa6xNtLDXl8t8",
+          "scope": "The claim includes finite-rank Weyl groups with infinite underlying groups. Remark 3.4 and Conjecture 3.9 are separate source questions.",
+          "source_statement": "Elek’s Conjecture 3.3 in §3.1, printed and PDF page 8, states the biconditional. Section 1.4 identifies the converse as the conjectural direction."
+        },
+        "dependencies": "The target imports Mathlib. Its paper correspondence uses the Bruhat subword criterion and Elek’s definitions. The separate disproof references TrureTuring.",
+        "domains": "The binders cover the finite-index Cartan Weyl systems and all pairs of comparable elements. The underlying group may be infinite.",
+        "evidence": {
+          "audit_sha256": "49e31df28e9181fb65308030f6835c36cefc64a1e3aa46c05582dfa51f00f68b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cff3b9100c330f850dc9f7c3cc8ff9e4bd93efdad3db6d5e6e0970476eb7b3e5"
+        },
+        "nonvacuity": "Example 2.4 gives a magic word in type A. The pinned type B₂ witness satisfies Cartan origin and endpoint comparison and distinguishes the two sides of the iff.",
+        "preparer": "site-publication-6ba66d070109d1b76cb1501e77e083ac2a0a26ff",
+        "reviewer": "site-review-W8y-mfIROTfrsPDlzTDqJgNrXIfkfnRa6xNtLDXl8t8",
+        "source_sha256": "3a53f8f9a56130912bf48fa0bf2abeabb5425ccd2904082457f677fe085bc72f",
+        "target_digest": "fec48d31e6c53d7f2a35418a55988eb53ccc186d8be32d15a1fd4c7729f7d434"
+      },
       "source": {
         "authors": [
           "Balázs Elek"
@@ -34,7 +58,7 @@
         "revision": "6ba66d070109d1b76cb1501e77e083ac2a0a26ff",
         "sha256": "3a53f8f9a56130912bf48fa0bf2abeabb5425ccd2904082457f677fe085bc72f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fec48d31e6c53d7f2a35418a55988eb53ccc186d8be32d15a1fd4c7729f7d434"
     }
   }

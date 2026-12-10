@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Finite applies to the simple-reflection index set. The case of an infinite Coxeter exponent is permitted.",
+      "clause": "weyl-domain",
+      "conclusion": "The claim applies to the Weyl groups in the stated setting, including infinite groups with finitely many simple reflections.",
+      "definitions": "The matrix has diagonal two, nonpositive off-diagonal entries and symmetric vanishing. Off-diagonal products zero, one, two and three give orders two, three, four and six. Larger products give infinite order, encoded by zero.",
+      "dependencies": "The domain depends on Mathlib CoxeterMatrix, CoxeterSystem, Finite and integral matrices. The Cartan-origin test is local to the target.",
+      "hypotheses": "Section 2.1 sets the Kac–Moody context. The explicit Cartan-origin hypothesis in the frozen manuscript supplies the associated Weyl-group restriction.",
+      "nonvacuity": "The type B₂ witness in the pinned file satisfies the condition via the integral matrix CartanMatrix.B 2.",
+      "quantifiers": "The target ranges over Coxeter systems and requires the existence of an integral generalized Cartan matrix on the finite generator index type.",
+      "scope_and_credit": "Elek’s §2.1 supplies the Weyl scope. The extension of the forward implication to arbitrary Coxeter groups belongs to Remark 3.4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint inequality permits equality. Full retention of a reduced word witnesses reflexivity and the empty lower word represents the identity.",
+      "clause": "bruhat-endpoints",
+      "conclusion": "The two predicates concern exactly the same inclusive strong Bruhat interval, with the comparison in the lower-to-upper direction.",
+      "definitions": "The subword criterion uses a reduced word for the upper endpoint. The interval is the subtype of u satisfying both comparisons v ≤ u and u ≤ w.",
+      "dependencies": "Björner–Brenti, Theorem 2.2.2 and Corollary 2.2.3, give the standard subword criterion. The deletion property gives the same existence test when unreduced retained words are allowed.",
+      "hypotheses": "The endpoint comparison and Cartan-origin hypothesis apply before either side of the main biconditional.",
+      "nonvacuity": "The endpoint comparison is instantiated by Elek’s Example 2.4 and by the distinct endpoints of the pinned type B₂ witness.",
+      "quantifiers": "Both endpoints are arbitrary elements of the same Coxeter system and are subject to the comparison v ≤ w.",
+      "scope_and_credit": "Elek’s Definition 2.3 starts with v ≤ w. The chosen representation is the strong Bruhat order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton interval has dimension zero, which is included by the natural-number dimension.",
+      "clause": "finite-boolean-order",
+      "conclusion": "The bijection with its two-way comparison is a poset isomorphism and determines the order as well as the size.",
+      "definitions": "Finset (Fin n) represents all subsets of an n-element set, and comparison by inclusion specifies its Boolean order.",
+      "dependencies": "This definition uses Mathlib’s equivalence and finite-subset types along with the local strong Bruhat relation.",
+      "hypotheses": "The domain uses the inherited strong Bruhat comparisons on the interval, and the codomain uses inclusion.",
+      "nonvacuity": "The pinned B₂ example gives an order isomorphism to all subsets of a two-element set.",
+      "quantifiers": "There exists a dimension n and a bijection. Order preservation and reflection are required for every pair of interval elements.",
+      "scope_and_credit": "Elek describes hypercubes as Boolean posets in §1.1 and uses a subset description in the proof of Corollary 3.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty word has one empty valid mask. Incorrect lengths are excluded by the mask predicate.",
+      "clause": "positional-subword",
+      "conclusion": "The same-length sequence in Definition 2.2 corresponds to a full-length Boolean mask with that ordered group product.",
+      "definitions": "A true bit retains the simple reflection. A false bit contributes the identity by omission. The product uses the original order.",
+      "dependencies": "CoxeterSystem.wordProd evaluates the retained generator list. A simple reflection differs from the identity, so the sequence determines its mask.",
+      "hypotheses": "The positional-product operation is defined on any generator list. Magicness separately requires the chosen Q to be reduced and to represent w.",
+      "nonvacuity": "Repeated simple reflections occupy distinct positions. The pinned witness contains two different masks selecting the same reflection.",
+      "quantifiers": "Each position has its own independent binary choice. The mask length equals the length of the given word.",
+      "scope_and_credit": "The equal-length position sequence and its ordinary product come from Elek’s Definition 2.2 in §2.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A full mask represents w. A choice with no retained letters represents the identity, and choices with cancellations can also count.",
+      "clause": "magic-and-uniqueness",
+      "conclusion": "Magicness asserts unique position choices attaining v in the particular upper word. Distinct masks need not have distinct retained letter lists.",
+      "definitions": "The mask checks length and product. Identity fillers in the original sequence are implemented by omitting those positions from the product.",
+      "dependencies": "The target uses CoxeterSystem.IsReduced, wordProd and unique existence over List Bool via the local mask predicate.",
+      "hypotheses": "Reducedness applies to Q in the magic-word predicate. The retained letters can form a nonreduced expression.",
+      "nonvacuity": "The pinned type B₂ example supplies two distinct masks attaining the same lower endpoint for the sole reduced upper word.",
+      "quantifiers": "For a fixed reduced upper word, there exists exactly one full-length mask whose positional product is v.",
+      "scope_and_credit": "Elek’s Definition 2.3 counts all positional subwords. The weaker almost-magic condition of Definition 2.9 counts only reduced subwords.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When v is the identity, a mask retaining canceling letters can count alongside the mask retaining nothing.",
+      "clause": "all-ordered-choices",
+      "conclusion": "A mask counts toward uniqueness whenever it produces v. A shortened expression with the same product leaves the position count intact.",
+      "definitions": "The retention function follows the order of the original list and the product is the ordinary group product.",
+      "dependencies": "The predicates are built from local mask retention and Mathlib’s word product, with no Demazure-product computation.",
+      "hypotheses": "Only the mask length and product equality are imposed here. The upper word is checked for reducedness in the separate magic predicate.",
+      "nonvacuity": "Elek’s Example 2.10 distinguishes an almost-magic word from a magic word, illustrating why the full positional test is needed.",
+      "quantifiers": "Every mask of the required length is eligible, including empty selection and full selection.",
+      "scope_and_credit": "The frozen assumptions spell out the positional choice convention of Elek’s Definitions 2.2 and 2.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singleton intervals, the identity endpoint and infinite Weyl groups of finite rank remain in the quantified domain.",
+      "clause": "biconditional",
+      "conclusion": "The full printed biconditional is retained. Corollary 3.2 gives magic implies hypercube. The conjectural converse is hypercube implies existence of a magic word.",
+      "definitions": "The left predicate says the interval is a Boolean poset. The right predicate says some reduced upper word uniquely realizes the lower endpoint by positions.",
+      "dependencies": "The target imports Mathlib. The separate reference solution uses the pinned TrureTuring result and unfolds the corresponding target definitions.",
+      "hypotheses": "Cartan origin and the strong Bruhat comparison v ≤ w are shared antecedents of the two directions.",
+      "nonvacuity": "The pinned B₂ witness satisfies both antecedents and makes the left predicate true and the right predicate false.",
+      "quantifiers": "The binders range universally over eligible systems and comparable endpoints. The magic side existentially quantifies over an upper word.",
+      "scope_and_credit": "Elek posed Conjecture 3.3 and proved its forward direction. The complete refutation cited here belongs to the TrureTuring contributors.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cff3b9100c330f850dc9f7c3cc8ff9e4bd93efdad3db6d5e6e0970476eb7b3e5",
+  "repository": "lean4human/L4H-20261210-082708-7002-ElekMagicWordConverse",
+  "reviewer_operation": "site-review-W8y-mfIROTfrsPDlzTDqJgNrXIfkfnRa6xNtLDXl8t8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript retains the Weyl setting of §2.1, the Bruhat interval and Boolean order from §§1.1 and 3.1, the positional product and uniqueness of Definitions 2.2–2.3, and the full iff of Conjecture 3.3. The clause rows account for each hypothesis and the universal endpoints and existential reduced word. The proved forward implication is credited to Corollary 3.2. Remark 3.4 and Conjecture 3.9 ask distinct questions.",
+  "source_digest": "3a53f8f9a56130912bf48fa0bf2abeabb5425ccd2904082457f677fe085bc72f",
+  "target_id": "proposition"
+}
