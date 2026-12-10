@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The Coxeter matrix of $W$ comes from an integral generalized Cartan matrix on a finite index set. The group $W$ may be infinite.",
+      "id": "weyl-domain",
+      "lean_fragment": "private def elekCartanExponent (a : ℤ) : ℕ :=\n  if a = 0 then 2 else if a = 1 then 3 else\n  if a = 2 then 4 else if a = 3 then 6 else 0\n\nprivate def elekCartanOrigin {S : Type} (M : CoxeterMatrix S) : Prop :=\n  Finite S ∧ ∃ A : Matrix S S ℤ,\n    (∀ i, A i i = 2) ∧\n    (∀ i j, i ≠ j →\n      A i j ≤ 0 ∧ (A i j = 0 ↔ A j i = 0) ∧\n        M i j = elekCartanExponent (A i j * A j i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $W$ be the Weyl group of a Kac–Moody group and let $v,w\\in W$ satisfy $v\\le w$ in the strong Bruhat order.",
+      "id": "bruhat-endpoints",
+      "lean_fragment": "private def elekBruhatLE {S W : Type} [Group W] {M : CoxeterMatrix S}\n    (cs : CoxeterSystem M W) (u w : W) : Prop :=\n  ∃ Q : List S, cs.IsReduced Q ∧ cs.wordProd Q = w ∧\n    ∃ mask : List Bool, elekMaskFor cs Q u mask\n\nprivate def elekBruhatInterval {S W : Type} [Group W] {M : CoxeterMatrix S}\n    (cs : CoxeterSystem M W) (v w : W) :=\n  {u : W // elekBruhatLE cs v u ∧ elekBruhatLE cs u w}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Call $[v,w]$ a hypercube if it is order-isomorphic to the subsets of a finite set ordered by inclusion.",
+      "id": "finite-boolean-order",
+      "lean_fragment": "private def elekIsHypercube {S W : Type} [Group W] {M : CoxeterMatrix S}\n    (cs : CoxeterSystem M W) (v w : W) : Prop :=\n  ∃ n : ℕ, ∃ f : elekBruhatInterval cs v w ≃ Finset (Fin n),\n    ∀ x y, elekBruhatLE cs x.val y.val ↔ f x ⊆ f y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a reduced expression $Q=(q_1,\\ldots,q_\\ell)$ of $w$ in the simple reflections, a subword is a sequence $(r_1,\\ldots,r_\\ell)$ with $r_j\\in\\{e,q_j\\}$, where $e$ is the identity.",
+      "id": "positional-subword",
+      "lean_fragment": "private def elekRetained {S : Type} : List S → List Bool → List S\n  | [], _ => []\n  | _ :: _, [] => []\n  | i :: Q, b :: mask =>\n      if b then i :: elekRetained Q mask else elekRetained Q mask\n\nprivate def elekPositionalProduct {S W : Type} [Group W] {M : CoxeterMatrix S}\n    (cs : CoxeterSystem M W) (Q : List S) (mask : List Bool) : W :=\n  cs.wordProd (elekRetained Q mask)\n\nprivate def elekMaskFor {S W : Type} [Group W] {M : CoxeterMatrix S}\n    (cs : CoxeterSystem M W) (Q : List S) (u : W) (mask : List Bool) : Prop :=\n  mask.length = Q.length ∧ elekPositionalProduct cs Q mask = u",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The word $Q$ is magic for $[v,w]$ if exactly one such sequence has $r_1\\cdots r_\\ell=v$.",
+      "id": "magic-and-uniqueness",
+      "lean_fragment": "private def elekMagicFor {S W : Type} [Group W] {M : CoxeterMatrix S}\n    (cs : CoxeterSystem M W) (v w : W) (Q : List S) : Prop :=\n  cs.IsReduced Q ∧ cs.wordProd Q = w ∧ ∃! mask : List Bool, elekMaskFor cs Q v mask",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each position of a subword is chosen independently, and the product is taken in the original order. All position choices with product $v$ count toward uniqueness, including those whose retained letters form a nonreduced expression.",
+      "id": "all-ordered-choices",
+      "lean_fragment": "private def elekPositionalProduct {S W : Type} [Group W] {M : CoxeterMatrix S}\n    (cs : CoxeterSystem M W) (Q : List S) (mask : List Bool) : W :=\n  cs.wordProd (elekRetained Q mask)\n\nprivate def elekMaskFor {S W : Type} [Group W] {M : CoxeterMatrix S}\n    (cs : CoxeterSystem M W) (Q : List S) (u : W) (mask : List Bool) : Prop :=\n  mask.length = Q.length ∧ elekPositionalProduct cs Q mask = u",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such $W,v,w$, the interval $[v,w]$ is a hypercube if and only if there exists a magic word for $[v,w]$.",
+      "id": "biconditional",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (S : Type) (M : CoxeterMatrix S) (W : Type) [Group W]\n    (cs : CoxeterSystem M W) (v w : W),\n    elekCartanOrigin M → elekBruhatLE cs v w →\n      (elekIsHypercube cs v w ↔ ∃ Q : List S, elekMagicFor cs v w Q)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6ba66d070109d1b76cb1501e77e083ac2a0a26ff",
+  "reading": {
+    "en": {
+      "contribution": "The target states the full Weyl-group biconditional with the finite Boolean order of the interval and uniqueness of all positional subwords.",
+      "credit": "Balázs Elek posed Conjecture 3.3 and proved the magic-to-hypercube implication in Corollary 3.2. TrureTuring contributors supply the pinned type B₂ disproof.",
+      "motivation": "The converse would give a reduced expression whose positions certify the lower endpoint of every Boolean Bruhat interval.",
+      "statement": "Let $W$ be the Weyl group of a Kac–Moody group and let $v,w\\in W$ satisfy $v\\le w$ in the strong Bruhat order. Call $[v,w]$ a hypercube if it is order-isomorphic to the subsets of a finite set ordered by inclusion.\n\nFor a reduced expression $Q=(q_1,\\ldots,q_\\ell)$ of $w$ in the simple reflections, a subword is a sequence $(r_1,\\ldots,r_\\ell)$ with $r_j\\in\\{e,q_j\\}$, where $e$ is the identity. The word $Q$ is magic for $[v,w]$ if exactly one such sequence has $r_1\\cdots r_\\ell=v$.\n\nFor every such $W,v,w$, the interval $[v,w]$ is a hypercube if and only if there exists a magic word for $[v,w]$.",
+      "title": "Elek’s magic-word converse for Bruhat intervals (Conjecture 3.3)"
+    },
+    "zh": {
+      "contribution": "形式化保留 Weyl 群范围内的完整双条件，以有限布尔偏序刻画区间，并对所有位置子词检验唯一性。",
+      "credit": "Balázs Elek 在猜想 3.3 提出双条件，并在推论 3.2 证明魔法词推出超立方体。TrureTuring 贡献者在固定上游声明中给出 B₂ 型否证。",
+      "motivation": "若逆命题成立，每个布尔 Bruhat 区间都可用上端点的一个约化表达式来表明只有一种位置选择的乘积等于下端点。",
+      "statement": "设 $W$ 是一个 Kac–Moody 群的 Weyl 群，且 $v,w\\in W$ 在强 Bruhat 序中满足 $v\\le w$。若区间 $[v,w]$ 与某个有限集合的全体子集按包含关系构成的偏序集序同构，则称 $[v,w]$ 为超立方体。\n\n设 $Q=(q_1,\\ldots,q_\\ell)$ 是 $w$ 由简单反射写成的一个约化表达式。其子词是满足 $r_j\\in\\{e,q_j\\}$ 的序列 $(r_1,\\ldots,r_\\ell)$，其中 $e$ 是单位元。若恰有一个这样的序列满足 $r_1\\cdots r_\\ell=v$，则称 $Q$ 为 $[v,w]$ 的魔法词。\n\n对所有这样的 $W,v,w$，区间 $[v,w]$ 是超立方体当且仅当 $[v,w]$ 存在魔法词。",
+      "title": "Bruhat 区间的魔法词逆命题（Elek 猜想 3.3）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-082708-7002-ElekMagicWordConverse",
+  "review_scope": {
+    "boundary_cases": "A singleton interval is represented with dimension zero. Empty words and empty selections are supported. Retained words may be nonreduced.",
+    "correspondence": {
+      "conclusion": "The interval is Boolean exactly when some reduced word for the upper endpoint has a unique positional subword product equal to the lower endpoint.",
+      "correspondence": "The Cartan witness encodes Weyl scope, the subword relation encodes Bruhat order, the bijection preserves and reflects order, and masks encode positional choices.",
+      "definitions": "Section 1.1 describes hypercubes as Boolean posets. Definitions 2.2 and 2.3 give positional products and the magic-word condition.",
+      "hypotheses": "The Weyl group comes from the Kac–Moody framework of §2.1, and the endpoints satisfy the strong Bruhat comparison from Definition 2.3.",
+      "reviewer": "site-review-W8y-mfIROTfrsPDlzTDqJgNrXIfkfnRa6xNtLDXl8t8",
+      "scope": "The claim includes finite-rank Weyl groups with infinite underlying groups. Remark 3.4 and Conjecture 3.9 are separate source questions.",
+      "source_statement": "Elek’s Conjecture 3.3 in §3.1, printed and PDF page 8, states the biconditional. Section 1.4 identifies the converse as the conjectural direction."
+    },
+    "dependencies": "The target imports Mathlib. Its paper correspondence uses the Bruhat subword criterion and Elek’s definitions. The separate disproof references TrureTuring.",
+    "domains": "The binders cover the finite-index Cartan Weyl systems and all pairs of comparable elements. The underlying group may be infinite.",
+    "nonvacuity": "Example 2.4 gives a magic word in type A. The pinned type B₂ witness satisfies Cartan origin and endpoint comparison and distinguishes the two sides of the iff.",
+    "preparer": "site-publication-6ba66d070109d1b76cb1501e77e083ac2a0a26ff",
+    "reviewer": "site-review-W8y-mfIROTfrsPDlzTDqJgNrXIfkfnRa6xNtLDXl8t8",
+    "source_sha256": "3a53f8f9a56130912bf48fa0bf2abeabb5425ccd2904082457f677fe085bc72f",
+    "target_digest": "fec48d31e6c53d7f2a35418a55988eb53ccc186d8be32d15a1fd4c7729f7d434"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Balázs Elek"
+    ],
+    "locator": "§3.1, Conjecture 3.3, printed p. 8 (PDF p. 8).",
+    "path": "README.md",
+    "prior_credit": "Elek proves the magic-word-to-hypercube implication in Corollary 3.2 and reports checks through type A₅. The TrureTuring contributors refute the full biconditional at the pinned declaration D5.S3.FiniteGroups.CoxeterMagic.ElekMagicWordConverseRefutation.result, using the interval [s, sts] in type B₂.",
+    "revision": "6ba66d070109d1b76cb1501e77e083ac2a0a26ff",
+    "sha256": "3a53f8f9a56130912bf48fa0bf2abeabb5425ccd2904082457f677fe085bc72f"
+  },
+  "source_digest": "3a53f8f9a56130912bf48fa0bf2abeabb5425ccd2904082457f677fe085bc72f",
+  "sources": {
+    "README.md": {
+      "sha256": "3a53f8f9a56130912bf48fa0bf2abeabb5425ccd2904082457f677fe085bc72f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nprivate def elekCartanExponent (a : ℤ) : ℕ :=\n  if a = 0 then 2 else if a = 1 then 3 else\n  if a = 2 then 4 else if a = 3 then 6 else 0\n\nprivate def elekCartanOrigin {S : Type} (M : CoxeterMatrix S) : Prop :=\n  Finite S ∧ ∃ A : Matrix S S ℤ,\n    (∀ i, A i i = 2) ∧\n    (∀ i j, i ≠ j →\n      A i j ≤ 0 ∧ (A i j = 0 ↔ A j i = 0) ∧\n        M i j = elekCartanExponent (A i j * A j i))\n\nprivate def elekRetained {S : Type} : List S → List Bool → List S\n  | [], _ => []\n  | _ :: _, [] => []\n  | i :: Q, b :: mask =>\n      if b then i :: elekRetained Q mask else elekRetained Q mask\n\nprivate def elekPositionalProduct {S W : Type} [Group W] {M : CoxeterMatrix S}\n    (cs : CoxeterSystem M W) (Q : List S) (mask : List Bool) : W :=\n  cs.wordProd (elekRetained Q mask)\n\nprivate def elekMaskFor {S W : Type} [Group W] {M : CoxeterMatrix S}\n    (cs : CoxeterSystem M W) (Q : List S) (u : W) (mask : List Bool) : Prop :=\n  mask.length = Q.length ∧ elekPositionalProduct cs Q mask = u\n\nprivate def elekBruhatLE {S W : Type} [Group W] {M : CoxeterMatrix S}\n    (cs : CoxeterSystem M W) (u w : W) : Prop :=\n  ∃ Q : List S, cs.IsReduced Q ∧ cs.wordProd Q = w ∧\n    ∃ mask : List Bool, elekMaskFor cs Q u mask\n\nprivate def elekBruhatInterval {S W : Type} [Group W] {M : CoxeterMatrix S}\n    (cs : CoxeterSystem M W) (v w : W) :=\n  {u : W // elekBruhatLE cs v u ∧ elekBruhatLE cs u w}\n\nprivate def elekIsHypercube {S W : Type} [Group W] {M : CoxeterMatrix S}\n    (cs : CoxeterSystem M W) (v w : W) : Prop :=\n  ∃ n : ℕ, ∃ f : elekBruhatInterval cs v w ≃ Finset (Fin n),\n    ∀ x y, elekBruhatLE cs x.val y.val ↔ f x ⊆ f y\n\nprivate def elekMagicFor {S W : Type} [Group W] {M : CoxeterMatrix S}\n    (cs : CoxeterSystem M W) (v w : W) (Q : List S) : Prop :=\n  cs.IsReduced Q ∧ cs.wordProd Q = w ∧ ∃! mask : List Bool, elekMaskFor cs Q v mask\n\n/-- Elek's Conjecture 3.3, arXiv:2610.22730v1, in the Weyl-group setting of §2.1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (S : Type) (M : CoxeterMatrix S) (W : Type) [Group W]\n    (cs : CoxeterSystem M W) (v w : W),\n    elekCartanOrigin M → elekBruhatLE cs v w →\n      (elekIsHypercube cs v w ↔ ∃ Q : List S, elekMagicFor cs v w Q)\n",
+    "state": "preparing",
+    "target_digest": "fec48d31e6c53d7f2a35418a55988eb53ccc186d8be32d15a1fd4c7729f7d434"
+  },
+  "target_id": "proposition"
+}
