@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-082708-7002-ElekMagicWordConverse",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $W$ be the Weyl group of a Kac–Moody group and let $v,w\\in W$ satisfy $v\\le w$ in the strong Bruhat order. Call $[v,w]$ a hypercube if it is order-isomorphic to the subsets of a finite set ordered by inclusion.\n\nFor a reduced expression $Q=(q_1,\\ldots,q_\\ell)$ of $w$ in the simple reflections, a subword is a sequence $(r_1,\\ldots,r_\\ell)$ with $r_j\\in\\{e,q_j\\}$, where $e$ is the identity. The word $Q$ is magic for $[v,w]$ if exactly one such sequence has $r_1\\cdots r_\\ell=v$.\n\nFor every such $W,v,w$, the interval $[v,w]$ is a hypercube if and only if there exists a magic word for $[v,w]$.",
+          "title": "Elek’s magic-word converse for Bruhat intervals (Conjecture 3.3)",
+          "value": "The converse would give a reduced expression of the upper endpoint that realizes the lower endpoint at a unique set of positions in each Boolean Bruhat interval."
+        },
+        "zh": {
+          "statement": "设 $W$ 是一个 Kac–Moody 群的 Weyl 群，且 $v,w\\in W$ 在强 Bruhat 序中满足 $v\\le w$。若区间 $[v,w]$ 与某个有限集合的全体子集按包含关系构成的偏序集序同构，则称 $[v,w]$ 为超立方体。\n\n设 $Q=(q_1,\\ldots,q_\\ell)$ 是 $w$ 由简单反射写成的一个约化表达式。其子词是满足 $r_j\\in\\{e,q_j\\}$ 的序列 $(r_1,\\ldots,r_\\ell)$，其中 $e$ 是单位元。若恰有一个这样的序列满足 $r_1\\cdots r_\\ell=v$，则称 $Q$ 为 $[v,w]$ 的魔法词。\n\n对所有这样的 $W,v,w$，区间 $[v,w]$ 是超立方体当且仅当 $[v,w]$ 存在魔法词。",
+          "title": "Bruhat 区间的魔法词逆命题（Elek 猜想 3.3）",
+          "value": "若逆命题成立，则每个布尔 Bruhat 区间的上端点都有一个约化表达式，使得其中恰有一种位置选择的乘积等于下端点。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Balázs Elek"
+        ],
+        "locator": "§3.1, Conjecture 3.3, printed p. 8 (PDF p. 8).",
+        "path": "README.md",
+        "prior_credit": "Elek proves the magic-word-to-hypercube implication in Corollary 3.2 and reports checks through type A₅. The TrureTuring contributors refute the full biconditional at the pinned declaration D5.S3.FiniteGroups.CoxeterMagic.ElekMagicWordConverseRefutation.result, using the interval [s, sts] in type B₂.",
+        "revision": "6ba66d070109d1b76cb1501e77e083ac2a0a26ff",
+        "sha256": "3a53f8f9a56130912bf48fa0bf2abeabb5425ccd2904082457f677fe085bc72f"
+      },
+      "state": "preparing",
+      "target_digest": "fec48d31e6c53d7f2a35418a55988eb53ccc186d8be32d15a1fd4c7729f7d434"
+    }
+  }
 }
